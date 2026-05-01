@@ -3,440 +3,617 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio P/E & PEG Dashboard</title>
+<title>Portfolio · P/E & PEG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #1a1816;
-  --paper: #f4efe6;
-  --paper-warm: #ebe3d5;
-  --rule: #2a2622;
-  --accent: #c8472b;
-  --green: #2d5a3d;
-  --amber: #b8860b;
-  --muted: #6b6359;
+  --bg: #000000;
+  --bg-elev: #0e0e0e;
+  --bg-hover: #1a1a1a;
+  --bg-input: #161616;
+  --border: #1f1f1f;
+  --border-strong: #2a2a2a;
+  --text: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-tertiary: #6b7280;
+  --green: #00c805;
+  --green-dim: #00a304;
+  --green-bg: rgba(0, 200, 5, 0.1);
+  --red: #ff5000;
+  --red-bg: rgba(255, 80, 0, 0.1);
+  --yellow: #ffb800;
+  --yellow-bg: rgba(255, 184, 0, 0.1);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Fraunces', Georgia, serif;
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(200,71,43,0.04) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(45,90,61,0.04) 0%, transparent 50%);
 }
 
-.masthead {
-  border-bottom: 3px double var(--rule);
-  padding: 2rem 3rem 1.25rem;
+/* Top nav -------------------------------------------------------------- */
+.nav {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 64px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.masthead-left h1 {
-  font-family: 'Fraunces', serif;
-  font-weight: 900;
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  letter-spacing: -0.03em;
-  line-height: 0.95;
-  font-style: italic;
-}
-
-.masthead-left .subtitle {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 0.5rem;
-}
-
-.masthead-right {
-  text-align: right;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-}
-
-.masthead-right .as-of {
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: 0.4rem;
-}
-
-.masthead-right .timestamp { font-weight: 700; color: var(--ink); }
-
-.btn {
-  background: var(--ink);
-  color: var(--paper);
-  border: none;
-  padding: 0.6rem 1.2rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.btn:hover { background: var(--accent); transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); }
-.btn:active { transform: translate(1px, 1px); box-shadow: none; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-.btn-secondary:hover { background: var(--ink); color: var(--paper); box-shadow: 2px 2px 0 var(--accent); }
-
-.btn-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; justify-content: flex-end; flex-wrap: wrap; }
-
-.headline-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  border-bottom: 1px solid var(--rule);
-}
-
-.headline-stat {
-  padding: 1.5rem 2rem;
-  border-right: 1px solid var(--rule);
-}
-.headline-stat:last-child { border-right: none; }
-
-.headline-stat .label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.4rem;
-}
-
-.headline-stat .value {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-weight: 700;
-  font-style: italic;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.nav-brand .logo {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+  color: #000;
+}
+
+.nav-actions {
+  display: flex; gap: 8px; align-items: center;
+}
+
+/* Buttons -------------------------------------------------------------- */
+.btn {
+  background: var(--green);
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: var(--green-dim); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.btn-secondary:hover { background: var(--bg-hover); border-color: var(--text-secondary); transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 8px 12px;
+}
+.btn-ghost:hover { color: var(--text); background: var(--bg-hover); }
+
+/* Layout --------------------------------------------------------------- */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
   letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.page-header .subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Hero stats ----------------------------------------------------------- */
+.hero {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.hero-pe {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.hero-pe .number {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   line-height: 1;
 }
 
-.headline-stat .unit {
-  font-size: 0.9rem;
-  font-weight: 400;
-  font-style: normal;
-  color: var(--muted);
-  margin-left: 0.2rem;
+.hero-pe .label {
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-.headline-stat.accent .value { color: var(--accent); }
-
-main {
-  padding: 2rem 3rem 4rem;
-}
-
-.section-rule {
+.hero-meta {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
 
-.section-rule h2 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-meta-item .label {
+  font-size: 12px;
+  color: var(--text-secondary);
   text-transform: uppercase;
+  letter-spacing: 0.05em;
   font-weight: 500;
-  white-space: nowrap;
 }
 
-.section-rule .weight-status {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  color: var(--muted);
-  letter-spacing: 0.1em;
+.hero-meta-item .value {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.section-rule .weight-status.warn { color: var(--accent); }
+.hero-meta-item .value.green { color: var(--green); }
+.hero-meta-item .value.yellow { color: var(--yellow); }
+.hero-meta-item .value.red { color: var(--red); }
 
-.section-rule::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--rule);
+/* Section -------------------------------------------------------------- */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  margin-top: 32px;
+}
+
+.section-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section-header .meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.section-header .meta.warn { color: var(--red); }
+
+/* Table ---------------------------------------------------------------- */
+.holdings-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85rem;
-  background: var(--paper-warm);
-  border: 1px solid var(--rule);
+  font-size: 14px;
 }
 
 thead th {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--bg-elev);
+  color: var(--text-secondary);
   text-align: left;
-  padding: 0.9rem 0.75rem;
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  padding: 14px 16px;
+  font-size: 12px;
   font-weight: 500;
-  border-bottom: 2px solid var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
 }
 
 thead th.num { text-align: right; }
 thead th.center { text-align: center; }
 
 tbody tr {
-  border-bottom: 1px solid rgba(42,38,34,0.15);
-  transition: background 0.15s;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
 }
-
-tbody tr:hover { background: rgba(200,71,43,0.06); }
-tbody tr.no-pe { opacity: 0.65; }
-tbody tr.invalid { background: rgba(200,71,43,0.08); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--bg-hover); }
+tbody tr.invalid { background: rgba(255, 80, 0, 0.04); }
 
 tbody td {
-  padding: 0.55rem 0.75rem;
+  padding: 14px 16px;
   vertical-align: middle;
 }
 
-tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
-tbody td.center { text-align: center; }
-tbody td.ticker { font-weight: 700; letter-spacing: 0.05em; }
-tbody td.name { color: var(--muted); font-size: 0.75rem; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+tbody td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
 
+tbody td.center { text-align: center; }
+
+.ticker-cell {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.ticker-cell .ticker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ticker-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.ticker-icon.cash { background: rgba(156, 163, 175, 0.1); color: var(--text-secondary); }
+.ticker-icon.bond { background: rgba(96, 165, 250, 0.1); color: #60a5fa; }
+.ticker-icon.crypto { background: rgba(255, 184, 0, 0.1); color: var(--yellow); }
+.ticker-icon.etf { background: rgba(0, 200, 5, 0.1); color: var(--green); }
+.ticker-icon.fund { background: rgba(168, 85, 247, 0.1); color: #a855f7; }
+.ticker-icon.stock { background: rgba(0, 200, 5, 0.1); color: var(--green); }
+
+.ticker-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticker-name {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* PEG badge ------------------------------------------------------------ */
 .peg-badge {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border-radius: 2px;
-  font-weight: 700;
-  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
-.peg-badge.good { background: rgba(45,90,61,0.15); color: var(--green); }
-.peg-badge.fair { background: rgba(184,134,11,0.15); color: var(--amber); }
-.peg-badge.rich { background: rgba(200,71,43,0.15); color: var(--accent); }
+.peg-badge.good { background: var(--green-bg); color: var(--green); }
+.peg-badge.fair { background: var(--yellow-bg); color: var(--yellow); }
+.peg-badge.rich { background: var(--red-bg); color: var(--red); }
 
+/* Inline inputs -------------------------------------------------------- */
 .cell-input {
   width: 100%;
-  background: transparent;
-  border: 1px solid rgba(42,38,34,0.25);
-  padding: 0.25rem 0.4rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
+  background: var(--bg-input);
+  border: 1px solid transparent;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
+  color: var(--text);
   text-align: right;
+  border-radius: 6px;
+  transition: all 0.15s;
 }
-.cell-input.text { text-align: left; text-transform: uppercase; }
-.cell-input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
-.cell-input.modified { background: rgba(200,71,43,0.08); }
+.cell-input:hover { border-color: var(--border-strong); }
+.cell-input:focus {
+  outline: none;
+  border-color: var(--green);
+  background: var(--bg);
+  box-shadow: 0 0 0 3px var(--green-bg);
+}
+.cell-input.modified { border-color: var(--green); }
 
-.weight-input { width: 65px; }
-.growth-input { width: 60px; }
-.ticker-input { width: 80px; }
+.weight-input { width: 80px; }
+.growth-input { width: 70px; }
 
 .row-delete {
   background: transparent;
   border: none;
-  color: var(--muted);
+  color: var(--text-tertiary);
   cursor: pointer;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1rem;
-  padding: 0.2rem 0.5rem;
-  transition: color 0.15s;
+  padding: 6px 8px;
+  font-size: 16px;
+  border-radius: 6px;
+  transition: all 0.15s;
 }
-.row-delete:hover { color: var(--accent); }
+.row-delete:hover { background: var(--red-bg); color: var(--red); }
 
-.add-row-form {
+/* Add holding form ----------------------------------------------------- */
+.add-form {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.add-form-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.add-form-row {
   display: flex;
-  gap: 0.5rem;
+  gap: 12px;
   align-items: center;
-  background: var(--paper-warm);
-  border: 1px dashed var(--rule);
-  padding: 0.75rem 1rem;
-  margin-top: 1rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
   flex-wrap: wrap;
 }
 
-.add-row-form label {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.add-row-form input {
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  padding: 0.4rem 0.6rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85rem;
-  color: var(--ink);
+.add-form-row input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  border-radius: 6px;
   font-variant-numeric: tabular-nums;
+  transition: all 0.15s;
 }
+.add-form-row input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-bg);
+}
+.add-form-row input::placeholder { color: var(--text-tertiary); }
 
-.add-row-form input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
-.add-row-form .ticker-add { width: 100px; text-transform: uppercase; }
-.add-row-form .num-add { width: 80px; text-align: right; }
+.add-form-row .ticker-add { width: 120px; text-transform: uppercase; font-weight: 600; }
+.add-form-row .num-add { width: 110px; text-align: right; }
 
-.add-row-form .preview {
+.add-form-row .preview {
   flex: 1;
-  font-size: 0.75rem;
-  color: var(--muted);
+  font-size: 13px;
+  color: var(--text-secondary);
   min-width: 200px;
 }
+.add-form-row .preview.valid { color: var(--green); }
+.add-form-row .preview.invalid { color: var(--red); }
 
 .source-tag {
   display: inline-block;
-  font-size: 0.55rem;
-  color: var(--muted);
-  margin-left: 0.3rem;
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-left: 6px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-weight: 500;
   vertical-align: middle;
 }
 
+/* Spinner -------------------------------------------------------------- */
 .spinner {
   display: inline-block;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--paper);
-  border-top-color: transparent;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: #000;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin-right: 0.4rem;
-  vertical-align: -2px;
+  animation: spin 0.7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.footer-note {
-  margin-top: 2rem;
-  padding: 1.25rem;
-  background: var(--paper-warm);
-  border-left: 3px solid var(--accent);
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.footer-note strong { color: var(--ink); }
-.footer-note p + p { margin-top: 0.5rem; }
-
+/* Banners -------------------------------------------------------------- */
 .banner {
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  border-radius: 6px;
   display: none;
+  font-weight: 500;
 }
-.banner.error { background: rgba(200,71,43,0.1); border: 1px solid var(--accent); color: var(--accent); }
-.banner.info { background: rgba(45,90,61,0.1); border: 1px solid var(--green); color: var(--green); }
+.banner.error { background: var(--red-bg); border: 1px solid var(--red); color: var(--red); }
+.banner.info { background: var(--green-bg); border: 1px solid var(--green); color: var(--green); }
 
+/* Info card ------------------------------------------------------------ */
+.info-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-top: 32px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.info-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info-card p + h3 { margin-top: 16px; }
+
+.info-card strong { color: var(--text); font-weight: 600; }
+
+/* Mobile --------------------------------------------------------------- */
 @media (max-width: 720px) {
-  .masthead, main { padding-left: 1.25rem; padding-right: 1.25rem; }
-  .headline-stat { border-right: none; border-bottom: 1px solid var(--rule); }
-  table { font-size: 0.72rem; }
-  tbody td, thead th { padding: 0.4rem 0.4rem; }
-  .add-row-form { flex-direction: column; align-items: stretch; }
-  .add-row-form input { width: 100%; }
+  main { padding: 16px; }
+  .nav { padding: 0 16px; height: 56px; }
+  .hero { padding: 20px; }
+  .hero-pe .number { font-size: 40px; }
+  .hero-meta { gap: 16px; }
+  .hero-meta-item .value { font-size: 16px; }
+  thead th, tbody td { padding: 10px 8px; font-size: 12px; }
+  .ticker-cell { font-size: 13px; }
+  .ticker-icon { width: 28px; height: 28px; font-size: 10px; }
+  .ticker-name { display: none; }
+  .add-form-row { flex-direction: column; align-items: stretch; }
+  .add-form-row input, .add-form-row .ticker-add, .add-form-row .num-add { width: 100%; }
+  .col-hide-mobile { display: none; }
 }
 </style>
 </head>
 <body>
 
-<header class="masthead">
-  <div class="masthead-left">
-    <h1>The Portfolio Ledger</h1>
-    <div class="subtitle">Weighted P/E · PEG · Live via yfinance</div>
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="logo">P</div>
+    <span>Portfolio</span>
   </div>
-  <div class="masthead-right">
-    <div class="as-of">Last refresh</div>
-    <div class="timestamp" id="timestamp">—</div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" id="reset-btn" title="Restore default portfolio">Reset</button>
-      <button class="btn" id="refresh-btn">↻ Refresh</button>
-    </div>
+  <div class="nav-actions">
+    <button class="btn-ghost btn" id="reset-btn">Reset</button>
+    <button class="btn" id="refresh-btn">↻ Refresh</button>
   </div>
-</header>
-
-<div class="headline-strip">
-  <div class="headline-stat accent">
-    <div class="label">Portfolio P/E</div>
-    <div class="value" id="stat-pe">—</div>
-  </div>
-  <div class="headline-stat">
-    <div class="label">Wtd. Earnings Growth</div>
-    <div class="value" id="stat-growth">—<span class="unit">%</span></div>
-  </div>
-  <div class="headline-stat accent">
-    <div class="label">PEG Ratio</div>
-    <div class="value" id="stat-peg">—</div>
-  </div>
-  <div class="headline-stat">
-    <div class="label">Equity / Cash+Bonds</div>
-    <div class="value" id="stat-split">—</div>
-  </div>
-</div>
+</nav>
 
 <main>
+  <div class="page-header">
+    <h1>P/E & PEG Dashboard</h1>
+    <div class="subtitle">
+      <span class="live-dot"></span>
+      <span id="timestamp">Loading…</span>
+    </div>
+  </div>
+
   <div class="banner error" id="error-banner"></div>
   <div class="banner info" id="info-banner"></div>
 
-  <div class="section-rule">
+  <!-- Hero metric -->
+  <div class="hero">
+    <div class="hero-pe">
+      <span class="number" id="stat-pe">—</span>
+      <span class="label">Portfolio P/E (TTM)</span>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Earnings Growth</span>
+        <span class="value" id="stat-growth">—</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">PEG Ratio</span>
+        <span class="value" id="stat-peg">—</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Equity Sleeve</span>
+        <span class="value" id="stat-equity">—</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Cash + Bonds</span>
+        <span class="value" id="stat-cash">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Holdings -->
+  <div class="section-header">
     <h2>Holdings</h2>
-    <span class="weight-status" id="weight-status"></span>
+    <span class="meta" id="weight-status"></span>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th style="width: 90px;">Ticker</th>
-        <th>Name</th>
-        <th class="num" style="width: 90px;">Weight %</th>
-        <th class="num" style="width: 75px;">Eq. Wt %</th>
-        <th class="num" style="width: 80px;">Price</th>
-        <th class="num" style="width: 80px;">P/E</th>
-        <th class="num" style="width: 110px;">Growth %</th>
-        <th class="num" style="width: 75px;">PEG</th>
-        <th class="center" style="width: 40px;">×</th>
-      </tr>
-    </thead>
-    <tbody id="holdings-body">
-      <tr><td colspan="9" style="text-align:center; padding:3rem; color:var(--muted);">Loading…</td></tr>
-    </tbody>
-  </table>
-
-  <div class="add-row-form">
-    <label>Add holding:</label>
-    <input class="ticker-add" type="text" id="new-ticker" placeholder="TICKER" maxlength="10" />
-    <input class="num-add" type="number" id="new-weight" placeholder="Weight %" step="0.01" min="0" />
-    <input class="num-add" type="number" id="new-growth" placeholder="Growth %" step="0.1" />
-    <button class="btn" id="add-btn">Add</button>
-    <span class="preview" id="add-preview"></span>
+  <div class="holdings-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th class="num">Weight</th>
+          <th class="num col-hide-mobile">Eq. Wt</th>
+          <th class="num col-hide-mobile">Price</th>
+          <th class="num">P/E</th>
+          <th class="num">Growth</th>
+          <th class="num">PEG</th>
+          <th class="center"></th>
+        </tr>
+      </thead>
+      <tbody id="holdings-body">
+        <tr><td colspan="8" style="text-align:center; padding:48px; color:var(--text-secondary);">Loading…</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <div class="footer-note">
-    <p><strong>How to use this dashboard.</strong> Edit any ticker, weight, or growth number directly in the table — changes save automatically and persist across browser sessions. Click <strong>Refresh</strong> to pull live prices and P/E from Yahoo Finance. Add new holdings with the form below the table; <strong>CASH</strong> is treated as a non-earning asset (use it to represent any cash sleeve).</p>
-    <p><strong>How the math works.</strong> Portfolio P/E uses a weighted harmonic mean — the mathematically correct way to average ratios. Growth is a weighted arithmetic mean. Both are computed over the equity sleeve only (cash, bond ETFs like SGOV, and crypto products like BITO are excluded automatically). For ETFs and index funds, yfinance does not expose a single earnings-growth figure, so you supply the value (taken from fund fact sheets). For individual stocks, growth is pulled live from Yahoo's analyst data unless you override it. PEG &lt; 1 ≈ cheap, ~1 ≈ fair, &gt; 1.5 ≈ rich.</p>
+  <!-- Add holding -->
+  <div class="add-form">
+    <div class="add-form-title">Add Holding</div>
+    <div class="add-form-row">
+      <input class="ticker-add" type="text" id="new-ticker" placeholder="TICKER" maxlength="10" />
+      <input class="num-add" type="number" id="new-weight" placeholder="Weight %" step="0.01" min="0" />
+      <input class="num-add" type="number" id="new-growth" placeholder="Growth %" step="0.1" />
+      <button class="btn" id="add-btn">+ Add</button>
+      <span class="preview" id="add-preview"></span>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="info-card">
+    <h3>How it works</h3>
+    <p>Edit any ticker, weight, or growth value directly in the table — changes save automatically. Click <strong>Refresh</strong> to pull live prices and P/E from Yahoo Finance.</p>
+    <h3>The math</h3>
+    <p>Portfolio P/E uses a weighted harmonic mean (the correct way to average ratios). Growth is a weighted arithmetic mean. Both are computed only over the equity sleeve — cash, bond ETFs, and crypto products are excluded. For ETFs, growth is user-supplied since yfinance doesn't expose a single fund-level growth figure. Stock growth is pulled live from analyst data unless you override.</p>
+    <h3>Reading PEG</h3>
+    <p><strong style="color:var(--green)">&lt; 1.0</strong> looks cheap relative to growth · <strong style="color:var(--yellow)">~1.0–1.5</strong> looks fair · <strong style="color:var(--red)">&gt; 1.5</strong> looks rich.</p>
   </div>
 </main>
 
 <script>
 const STORAGE_KEY = 'portfolio_holdings_v2';
-
-let holdings = [];        // current portfolio: [{ticker, weight, growth}]
-let lastResult = null;    // last API response, for re-rendering after edits
+let holdings = [];
+let lastResult = null;
 
 // Storage --------------------------------------------------------------------
 function loadHoldings() {
@@ -446,11 +623,9 @@ function loadHoldings() {
   } catch {}
   return null;
 }
-
 function saveHoldings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(holdings));
 }
-
 async function loadSeed() {
   const res = await fetch('/api/seed');
   const data = await res.json();
@@ -459,7 +634,7 @@ async function loadSeed() {
   }));
 }
 
-// Render helpers -------------------------------------------------------------
+// Helpers --------------------------------------------------------------------
 function pegBadgeClass(peg) {
   if (peg === null || peg === undefined) return '';
   if (peg < 1.0) return 'good';
@@ -478,7 +653,6 @@ function showBanner(type, msg, autoHide = false) {
   el.style.display = 'block';
   if (autoHide) setTimeout(() => { el.style.display = 'none'; }, 3500);
 }
-
 function hideBanners() {
   document.getElementById('error-banner').style.display = 'none';
   document.getElementById('info-banner').style.display = 'none';
@@ -487,17 +661,16 @@ function hideBanners() {
 function updateWeightStatus() {
   const total = holdings.reduce((s, h) => s + (parseFloat(h.weight) || 0), 0);
   const el = document.getElementById('weight-status');
-  el.textContent = `Total weight: ${total.toFixed(2)}%`;
+  el.textContent = `Total: ${total.toFixed(2)}%`;
   el.classList.toggle('warn', Math.abs(total - 100) > 0.5);
 }
 
-// Portfolio fetch + render ---------------------------------------------------
+// Refresh --------------------------------------------------------------------
 async function refresh() {
   const btn = document.getElementById('refresh-btn');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>Fetching…';
+  btn.innerHTML = '<span class="spinner"></span> Fetching';
   hideBanners();
-
   try {
     const res = await fetch('/api/portfolio', {
       method: 'POST',
@@ -505,8 +678,8 @@ async function refresh() {
       body: JSON.stringify({ holdings }),
     });
     if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.error || ('HTTP ' + res.status));
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || ('HTTP ' + res.status));
     }
     lastResult = await res.json();
     renderResult(lastResult);
@@ -519,27 +692,30 @@ async function refresh() {
 }
 
 function renderResult(data) {
-  document.getElementById('timestamp').textContent = data.as_of || '—';
-  document.getElementById('stat-pe').innerHTML =
-    fmt(data.weighted_pe) + '<span class="unit">x</span>';
-  document.getElementById('stat-growth').innerHTML =
-    fmt(data.weighted_growth) + '<span class="unit">%</span>';
+  document.getElementById('timestamp').textContent =
+    'Last refresh ' + (data.as_of || '—');
+
+  document.getElementById('stat-pe').textContent = fmt(data.weighted_pe);
+  document.getElementById('stat-growth').textContent =
+    data.weighted_growth !== null ? fmt(data.weighted_growth) + '%' : '—';
 
   const pegEl = document.getElementById('stat-peg');
-  if (data.peg !== null && data.peg !== undefined) {
-    pegEl.innerHTML = fmt(data.peg);
-    pegEl.style.color = data.peg < 1 ? 'var(--green)'
-      : data.peg < 1.5 ? 'var(--amber)' : 'var(--accent)';
-  } else {
-    pegEl.innerHTML = '—';
-    pegEl.style.color = '';
-  }
+  pegEl.textContent = fmt(data.peg);
+  pegEl.className = 'value ' + (
+    data.peg === null || data.peg === undefined ? '' :
+    data.peg < 1 ? 'green' :
+    data.peg < 1.5 ? 'yellow' : 'red'
+  );
 
-  document.getElementById('stat-split').innerHTML =
-    fmt(data.equity_weight) + '<span class="unit">% / ' + fmt(data.cash_bond_weight) + '%</span>';
+  document.getElementById('stat-equity').textContent = fmt(data.equity_weight) + '%';
+  document.getElementById('stat-cash').textContent = fmt(data.cash_bond_weight) + '%';
 
   renderTable(data.rows);
   updateWeightStatus();
+}
+
+function tickerInitial(ticker) {
+  return (ticker || '?').slice(0, 2);
 }
 
 function renderTable(rows) {
@@ -548,45 +724,52 @@ function renderTable(rows) {
 
   rows.forEach((row, idx) => {
     const tr = document.createElement('tr');
-    if (row.pe === null && row.type !== 'cash') tr.classList.add('no-pe');
     if (!row.valid) tr.classList.add('invalid');
 
     const peg = row.peg;
     const pegHtml = peg !== null
       ? `<span class="peg-badge ${pegBadgeClass(peg)}">${peg.toFixed(2)}</span>`
-      : '—';
+      : '<span style="color:var(--text-tertiary)">—</span>';
 
-    const sourceTag = (row.growth_source && row.growth_source !== 'n/a')
+    const sourceTag = (row.growth_source && row.growth_source !== 'n/a' && row.pe !== null)
       ? `<span class="source-tag">${row.growth_source}</span>` : '';
 
     const errorTitle = row.error ? `title="${row.error.replace(/"/g, '&quot;')}"` : '';
+    const iconClass = row.type || 'stock';
+    const isStockOrEtf = ['stock', 'etf', 'fund'].includes(row.type);
 
     tr.innerHTML = `
-      <td class="ticker" ${errorTitle}>${row.ticker}</td>
-      <td class="name" title="${row.name || ''}">${row.name || ''}</td>
+      <td class="ticker-cell" ${errorTitle}>
+        <div class="ticker-row">
+          <div class="ticker-icon ${iconClass}">${tickerInitial(row.ticker)}</div>
+          <div class="ticker-info">
+            <span>${row.ticker}</span>
+            <span class="ticker-name" title="${row.name || ''}">${row.name || ''}</span>
+          </div>
+        </div>
+      </td>
       <td class="num">
         <input class="cell-input weight-input" type="number" step="0.01" min="0"
                value="${row.weight}" data-idx="${idx}" data-field="weight" />
       </td>
-      <td class="num">${fmt(row.equity_weight)}</td>
-      <td class="num">${row.price ? '$' + fmt(row.price) : '—'}</td>
-      <td class="num">${fmt(row.pe)}</td>
+      <td class="num col-hide-mobile" style="color:var(--text-secondary);">${fmt(row.equity_weight)}${row.equity_weight !== null ? '%' : ''}</td>
+      <td class="num col-hide-mobile">${row.price ? '$' + fmt(row.price) : '<span style="color:var(--text-tertiary)">—</span>'}</td>
+      <td class="num">${row.pe !== null ? fmt(row.pe) : '<span style="color:var(--text-tertiary)">—</span>'}</td>
       <td class="num">
-        ${row.type !== 'cash' && row.type !== 'bond' && row.type !== 'crypto'
+        ${isStockOrEtf
           ? `<input class="cell-input growth-input" type="number" step="0.1"
                     value="${row.growth !== null && row.growth !== undefined ? row.growth : ''}"
                     data-idx="${idx}" data-field="growth" placeholder="—" />${sourceTag}`
-          : '—'}
+          : '<span style="color:var(--text-tertiary)">—</span>'}
       </td>
       <td class="num">${pegHtml}</td>
       <td class="center">
-        <button class="row-delete" data-idx="${idx}" title="Remove holding">✕</button>
+        <button class="row-delete" data-idx="${idx}" title="Remove">×</button>
       </td>
     `;
     tbody.appendChild(tr);
   });
 
-  // Wire up inline edits
   tbody.querySelectorAll('.cell-input').forEach(input => {
     input.addEventListener('change', e => {
       const idx = parseInt(e.target.dataset.idx, 10);
@@ -596,16 +779,12 @@ function renderTable(rows) {
       saveHoldings();
       e.target.classList.add('modified');
       updateWeightStatus();
-      // For weight changes, only the equity-wt% column changes — recompute locally
-      if (field === 'weight' && lastResult) {
-        recomputeLocally();
-      }
     });
   });
 
   tbody.querySelectorAll('.row-delete').forEach(btn => {
     btn.addEventListener('click', e => {
-      const idx = parseInt(e.target.dataset.idx, 10);
+      const idx = parseInt(e.currentTarget.dataset.idx, 10);
       holdings.splice(idx, 1);
       saveHoldings();
       refresh();
@@ -613,18 +792,11 @@ function renderTable(rows) {
   });
 }
 
-// Local recompute when weights change (avoids hitting the API for trivial edits)
-function recomputeLocally() {
-  if (!lastResult) return;
-  // Just update the weight values in the displayed rows; full recompute requires API
-  // because equity-weight normalization depends on which holdings have valid P/E.
-  // We re-fetch automatically on the next Refresh click.
-}
-
-// Add new holding ------------------------------------------------------------
+// Add holding ----------------------------------------------------------------
 async function previewTicker() {
   const tk = document.getElementById('new-ticker').value.trim().toUpperCase();
   const preview = document.getElementById('add-preview');
+  preview.className = 'preview';
   if (!tk) { preview.textContent = ''; return; }
   preview.textContent = 'Looking up ' + tk + '…';
   try {
@@ -635,14 +807,14 @@ async function previewTicker() {
       if (data.price) bits.push('$' + data.price);
       if (data.pe) bits.push('P/E ' + data.pe);
       preview.textContent = '✓ ' + bits.filter(Boolean).join(' · ');
-      preview.style.color = 'var(--green)';
+      preview.classList.add('valid');
     } else {
       preview.textContent = '✗ ' + (data.error || 'not found');
-      preview.style.color = 'var(--accent)';
+      preview.classList.add('invalid');
     }
   } catch {
     preview.textContent = 'Lookup failed';
-    preview.style.color = 'var(--accent)';
+    preview.classList.add('invalid');
   }
 }
 
@@ -654,8 +826,6 @@ function addHolding() {
 
   if (!tk) return showBanner('error', 'Ticker is required', true);
   if (isNaN(wt) || wt < 0) return showBanner('error', 'Weight must be a non-negative number', true);
-
-  // Don't duplicate
   if (holdings.some(h => h.ticker.toUpperCase() === tk)) {
     return showBanner('error', tk + ' is already in your portfolio', true);
   }
@@ -667,11 +837,11 @@ function addHolding() {
   document.getElementById('new-weight').value = '';
   document.getElementById('new-growth').value = '';
   document.getElementById('add-preview').textContent = '';
+  document.getElementById('add-preview').className = 'preview';
 
   refresh();
 }
 
-// Reset to seed --------------------------------------------------------------
 async function resetPortfolio() {
   if (!confirm('Reset to the default portfolio? Your edits will be lost.')) return;
   holdings = await loadSeed();
@@ -692,14 +862,12 @@ async function init() {
   document.getElementById('reset-btn').addEventListener('click', resetPortfolio);
   document.getElementById('add-btn').addEventListener('click', addHolding);
 
-  // Live preview on ticker entry
   let previewTimer = null;
   document.getElementById('new-ticker').addEventListener('input', () => {
     clearTimeout(previewTimer);
     previewTimer = setTimeout(previewTicker, 500);
   });
 
-  // Enter key adds holding
   ['new-ticker', 'new-weight', 'new-growth'].forEach(id => {
     document.getElementById(id).addEventListener('keydown', e => {
       if (e.key === 'Enter') addHolding();
